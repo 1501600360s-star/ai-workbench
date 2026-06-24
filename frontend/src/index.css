@@ -1,0 +1,388 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 240 20% 8%;
+    --foreground: 0 0% 98%;
+    --border: 240 10% 20%;
+    --input: 240 10% 20%;
+    --ring: 240 4.9% 83.9%;
+    --primary: 262 83% 58%;
+    --primary-foreground: 0 0% 98%;
+    --secondary: 240 10% 15%;
+    --secondary-foreground: 0 0% 98%;
+    --muted: 240 10% 12%;
+    --muted-foreground: 240 5% 64.9%;
+    --accent: 240 10% 18%;
+    --accent-foreground: 0 0% 98%;
+    --destructive: 0 62.8% 45%;
+    --destructive-foreground: 0 0% 98%;
+    --card: 240 15% 12%;
+    --card-foreground: 0 0% 98%;
+    --popover: 240 20% 10%;
+    --popover-foreground: 0 0% 98%;
+    --sidebar-background: 240 20% 6%;
+    --sidebar-foreground: 240 4.8% 95.9%;
+    --sidebar-border: 240 10% 15%;
+    --sidebar-accent: 240 10% 12%;
+    --sidebar-accent-foreground: 240 4.8% 95.9%;
+  }
+
+  .dark {
+    --background: 240 20% 8%;
+    --foreground: 0 0% 98%;
+    --border: 240 10% 20%;
+    --input: 240 10% 20%;
+    --ring: 240 4.9% 83.9%;
+    --primary: 262 83% 58%;
+    --primary-foreground: 0 0% 98%;
+    --secondary: 240 10% 15%;
+    --secondary-foreground: 0 0% 98%;
+    --muted: 240 10% 12%;
+    --muted-foreground: 240 5% 64.9%;
+    --accent: 240 10% 18%;
+    --accent-foreground: 0 0% 98%;
+    --destructive: 0 62.8% 45%;
+    --destructive-foreground: 0 0% 98%;
+    --card: 240 15% 12%;
+    --card-foreground: 0 0% 98%;
+    --popover: 240 20% 10%;
+    --popover-foreground: 0 0% 98%;
+    --sidebar-background: 240 20% 6%;
+    --sidebar-foreground: 240 4.8% 95.9%;
+    --sidebar-border: 240 10% 15%;
+    --sidebar-accent: 240 10% 12%;
+    --sidebar-accent-foreground: 240 4.8% 95.9%;
+  }
+}
+
+/* Tldraw 深色主题覆盖 */
+.tl-container {
+  background-color: #0f0f1a !important;
+}
+
+.tl-background {
+  background-color: #0f0f1a !important;
+}
+
+.tl-canvas {
+  background-color: #0f0f1a !important;
+}
+
+/* 覆盖tldraw所有白色背景 */
+div[class*="tl-"][style*="background"] {
+  background-color: #1a1a2e !important;
+}
+
+.tlui-toolbar,
+.tlui-button,
+.tlui-menu,
+.tlui-dialog,
+.tlui-input,
+.tlui-select,
+.tlui-context-menu {
+  background-color: #1a1a2e !important;
+  color: white !important;
+  border-color: rgba(255, 255, 255, 0.1) !important;
+}
+
+.tlui-toolbar {
+  background-color: rgba(26, 26, 46, 0.9) !important;
+  backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.1) !important;
+}
+
+.tlui-button {
+  background: transparent !important;
+  color: rgba(255, 255, 255, 0.7) !important;
+}
+
+.tlui-button:hover {
+  background-color: rgba(255, 255, 255, 0.1) !important;
+  color: white !important;
+}
+
+.tlui-button[data-state="on"] {
+  background-color: rgba(139, 92, 246, 0.3) !important;
+  color: #a78bfa !important;
+}
+
+/* 画布容器深色背景 */
+.canvas-dark-container {
+  background-color: #0f0f1a !important;
+  background-image: 
+    radial-gradient(circle at 25% 25%, rgba(139, 92, 246, 0.03) 0%, transparent 50%),
+    radial-gradient(circle at 75% 75%, rgba(59, 130, 246, 0.03) 0%, transparent 50%);
+}
+
+/* 网格点样式 - 更柔和的深色网格 */
+.tl-grid {
+  --color-grid: rgba(255, 255, 255, 0.06) !important;
+}
+
+/* 隐藏默认页面背景 */
+.tl-page {
+  background: transparent !important;
+  box-shadow: none !important;
+}
+
+/* 更全面的tldraw深色覆盖 */
+.tl-background {
+  background: #0f0f1a !important;
+}
+
+.tl-container {
+  color: white !important;
+}
+
+/* Tldraw 菜单和弹出层深色 */
+.tlui-menu-content,
+.tlui-sub-content,
+.tlui-dialog-content,
+.tlui-popover-content {
+  background-color: #1a1a2e !important;
+  border: 1px solid rgba(255, 255, 255, 0.1) !important;
+  color: white !important;
+}
+
+.tlui-menu-item {
+  color: rgba(255, 255, 255, 0.8) !important;
+}
+
+.tlui-menu-item:hover,
+.tlui-menu-item[data-highlighted] {
+  background-color: rgba(255, 255, 255, 0.1) !important;
+  color: white !important;
+}
+
+.tlui-separator {
+  background-color: rgba(255, 255, 255, 0.1) !important;
+}
+
+/* Tldraw 输入框深色 */
+.tlui-input,
+.tlui-textarea {
+  background-color: #131325 !important;
+  border: 1px solid rgba(255, 255, 255, 0.1) !important;
+  color: white !important;
+}
+
+/* Tldraw 工具栏位置 */
+.tlui-toolbar__extras,
+.tlui-toolbar {
+  background-color: rgba(22, 22, 42, 0.9) !important;
+  border: 1px solid rgba(255, 255, 255, 0.1) !important;
+}
+
+/* Tldraw 缩放控件 */
+.tlui-zoom-menu,
+.tlui-page-menu {
+  background-color: rgba(22, 22, 42, 0.9) !important;
+  border: 1px solid rgba(255, 255, 255, 0.1) !important;
+}
+
+/* Tldraw 图标颜色 */
+.tlui-icon {
+  color: rgba(255, 255, 255, 0.7) !important;
+}
+
+/* Tldraw 帮助按钮和样式 */
+.tlui-help-menu,
+.tlui-debug-panel,
+.tlui-navigation-zone {
+  color: rgba(255, 255, 255, 0.5) !important;
+}
+
+/* 滚动条在深色主题下 */
+.tl-container ::-webkit-scrollbar-track {
+  background: rgba(255, 255, 255, 0.05) !important;
+}
+
+.tl-container ::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.2) !important;
+}
+
+.tl-container ::-webkit-scrollbar-thumb:hover {
+  background: rgba(255, 255, 255, 0.3) !important;
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  body {
+    @apply bg-background text-foreground;
+    font-feature-settings: "rlig" 1, "calt" 1;
+  }
+}
+
+html, body, #root {
+  height: 100%;
+  margin: 0;
+  padding: 0;
+}
+
+@keyframes node-appear {
+  0% {
+    opacity: 0;
+    transform: scale(0.8);
+  }
+  50% {
+    transform: scale(1.05);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+.node-appear-animation {
+  animation: node-appear 0.3s ease-out forwards;
+}
+
+@keyframes context-menu-in {
+  0% {
+    opacity: 0;
+    transform: scale(0.95);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+.context-menu-animate {
+  animation: context-menu-in 0.15s ease-out forwards;
+}
+
+@keyframes prompt-drop-success {
+  0% {
+    box-shadow: 0 0 0 0 rgba(59, 130, 246, 0.7);
+  }
+  70% {
+    box-shadow: 0 0 0 10px rgba(59, 130, 246, 0);
+  }
+  100% {
+    box-shadow: 0 0 0 0 rgba(59, 130, 246, 0);
+  }
+}
+
+.prompt-drop-success {
+  animation: prompt-drop-success 0.5s ease-out;
+}
+
+@keyframes float-up {
+  0% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(-20px);
+  }
+}
+
+.float-up-animation {
+  animation: float-up 0.5s ease-out forwards;
+}
+
+@keyframes nodeHighlight {
+  0%, 100% {
+    box-shadow: 0 0 20px rgba(139, 92, 246, 0.4), 0 0 40px rgba(139, 92, 246, 0.2);
+    transform: scale(1);
+  }
+  50% {
+    box-shadow: 0 0 40px rgba(139, 92, 246, 0.8), 0 0 80px rgba(139, 92, 246, 0.4);
+    transform: scale(1.02);
+  }
+}
+
+.node-highlight-animation {
+  animation: nodeHighlight 1s ease-in-out 2;
+}
+
+/* 加载骨架屏动画 */
+@keyframes skeleton-pulse {
+  0%, 100% {
+    opacity: 0.4;
+  }
+  50% {
+    opacity: 0.8;
+  }
+}
+
+.skeleton-pulse {
+  animation: skeleton-pulse 1.5s ease-in-out infinite;
+  background: linear-gradient(90deg, var(--muted) 25%, var(--muted-foreground) 50%, var(--muted) 75%);
+  background-size: 200% 100%;
+}
+
+/* 滚动条样式 */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--muted);
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--muted-foreground);
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--foreground);
+}
+
+/* 玻璃态效果 */
+.glass {
+  background: rgba(255, 255, 255, 0.05);
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+/* 焦点样式 */
+.focus-ring {
+  @apply outline-none ring-2 ring-primary ring-offset-2 ring-offset-background;
+}
+
+/* 快捷键提示样式 */
+.kbd {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 1.5rem;
+  height: 1.5rem;
+  padding: 0 0.375rem;
+  font-size: 0.75rem;
+  font-weight: 500;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  background: var(--muted);
+  border: 1px solid var(--border);
+  border-radius: 0.25rem;
+  box-shadow: 0 1px 0 var(--border);
+}
+
+/* 拖拽区域样式 */
+.drag-over {
+  border: 2px dashed var(--primary) !important;
+  background: rgba(var(--primary), 0.1) !important;
+}
+
+/* 节点选中边框 */
+.node-selected {
+  @apply ring-2 ring-primary;
+}
+
+/* 渐变文字 */
+.gradient-text {
+  background: linear-gradient(135deg, #f97316, #ec4899, #8b5cf6);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}

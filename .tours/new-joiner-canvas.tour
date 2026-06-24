@@ -1,0 +1,171 @@
+{
+  "$schema": "https://aka.ms/codetour-schema",
+  "title": "AI Workbench 智能画布代码导游",
+  "description": "新加入的工程师快速理解智能画布（Canvas）模块的核心代码结构，从入口到连线系统、节点系统、配置面板的完整路径。",
+  "ref": "main",
+  "steps": [
+    {
+      "directory": "frontend/src/modules/canvas",
+      "title": "智能画布模块根目录",
+      "description": "智能画布是项目的核心可视化创作空间。包含 6 种节点、连线系统、配置面板、浮动工具栏、可拖动 Agent FAB 等功能。修改前必须先备份。",
+      "line": 1
+    },
+    {
+      "file": "frontend/src/modules/canvas/index.tsx",
+      "line": 31,
+      "title": "画布入口 - ShapeUtil 注册",
+      "description": "customShapeUtils 数组注册了 6 种节点类型。绝对不能删除其中任何一个注册项，否则会导致节点数据丢失。新增节点类型必须先在此注册。",
+      "selection": {
+        "start": { "line": 31, "character": 0 },
+        "end": { "line": 31, "character": 100 }
+      }
+    },
+    {
+      "file": "frontend/src/modules/canvas/index.tsx",
+      "line": 49,
+      "title": "activeModule 设置",
+      "description": "画布挂载时设置 activeModule 为 'canvas'，确保右侧配置面板正确响应节点选中事件。这是修复配置面板联动问题的关键。",
+      "selection": {
+        "start": { "line": 49, "character": 0 },
+        "end": { "line": 51, "character": 0 }
+      }
+    },
+    {
+      "file": "frontend/src/modules/canvas/index.tsx",
+      "line": 76,
+      "title": "画布数据加载",
+      "description": "loadCanvasData 加载后端保存的 tldraw snapshot + 连线数据，验证数据格式，优雅降级处理无效数据。",
+      "selection": {
+        "start": { "line": 76, "character": 0 },
+        "end": { "line": 134, "character": 0 }
+      }
+    },
+    {
+      "file": "frontend/src/modules/canvas/index.tsx",
+      "line": 167,
+      "title": "handleMount - 画布挂载处理",
+      "description": "Tldraw 组件挂载时调用，监听 store 变化实现自动保存、节点同步选中、删除节点自动清理连线等核心逻辑。",
+      "selection": {
+        "start": { "line": 167, "character": 0 },
+        "end": { "line": 232, "character": 0 }
+      }
+    },
+    {
+      "directory": "frontend/src/modules/canvas/shapes",
+      "title": "节点 Shape 定义目录",
+      "description": "6 个节点类型目录，每个包含 *NodeShape.tsx（props 定义）和 *NodeComponent.tsx（UI 组件）。所有节点都继承自 BaseNodeComponent 共享布局。",
+      "line": 1
+    },
+    {
+      "file": "frontend/src/modules/canvas/shapes/base/BaseNodeComponent.tsx",
+      "line": 1,
+      "title": "节点基础布局组件",
+      "description": "所有节点共享的 UI 布局：标题栏、状态指示、运行按钮、输入/输出端口。改端口位置会影响所有 6 种节点和连线系统，需谨慎。",
+      "selection": {
+        "start": { "line": 1, "character": 0 },
+        "end": { "line": 50, "character": 0 }
+      }
+    },
+    {
+      "file": "frontend/src/modules/canvas/shapes/text-node/textNodeShape.tsx",
+      "line": 1,
+      "title": "文本节点 Shape 定义",
+      "description": "使用 tldraw v5 的 T 验证器定义 props。绝对不要删除或重命名已有 props，否则会破坏已有数据。w/h/nodeId/nodeType/title/status/config/inputPorts/outputPorts 是所有节点通用的 props。",
+      "selection": {
+        "start": { "line": 1, "character": 0 },
+        "end": { "line": 30, "character": 0 }
+      }
+    },
+    {
+      "directory": "frontend/src/modules/canvas/components",
+      "title": "画布组件目录",
+      "description": "画布的所有 UI 组件：添加节点菜单、连线层、右键菜单、浮动工具栏、Agent FAB、配置面板。",
+      "line": 1
+    },
+    {
+      "file": "frontend/src/modules/canvas/components/ConnectionLayer.tsx",
+      "line": 7,
+      "title": "连线系统 - NODE_TYPES",
+      "description": "NODE_TYPES 数组必须包含所有 6 种节点类型，连线系统通过这个数组遍历查找目标端口。新增节点类型必须在此添加。",
+      "selection": {
+        "start": { "line": 7, "character": 0 },
+        "end": { "line": 16, "character": 0 }
+      }
+    },
+    {
+      "file": "frontend/src/modules/canvas/components/ConnectionLayer.tsx",
+      "line": 89,
+      "title": "getPortPosition - 端口位置计算",
+      "description": "计算节点端口的精确位置（输入端口在左，输出端口在右）。公式匹配 BaseNodeComponent 的 flex 布局。修改时必须同步两端。",
+      "selection": {
+        "start": { "line": 89, "character": 0 },
+        "end": { "line": 114, "character": 0 }
+      }
+    },
+    {
+      "file": "frontend/src/modules/canvas/components/AddNodeMenu.tsx",
+      "line": 1,
+      "title": "添加节点菜单",
+      "description": "底部状态栏的添加节点按钮，弹出包含 6 种节点类型的菜单。新增节点必须在此添加选项。",
+      "selection": {
+        "start": { "line": 1, "character": 0 },
+        "end": { "line": 30, "character": 0 }
+      }
+    },
+    {
+      "file": "frontend/src/modules/canvas/components/config/index.tsx",
+      "line": 1,
+      "title": "节点配置面板映射",
+      "description": "nodeConfigMap 映射节点类型到对应的配置面板组件。新增节点必须在此添加映射，否则选中节点不会显示配置表单。",
+      "selection": {
+        "start": { "line": 1, "character": 0 },
+        "end": { "line": 30, "character": 0 }
+      }
+    },
+    {
+      "file": "frontend/src/modules/canvas/components/NodeFloatingToolbar.tsx",
+      "line": 1,
+      "title": "节点浮动工具栏",
+      "description": "RHTV 特色功能：选中单个节点时在节点上方居中显示的浮动工具栏，包含运行/复制/删除/加入Agent 按钮，跟随节点移动和视口变化。",
+      "selection": {
+        "start": { "line": 1, "character": 0 },
+        "end": { "line": 30, "character": 0 }
+      }
+    },
+    {
+      "file": "frontend/src/modules/canvas/components/AgentFab.tsx",
+      "line": 1,
+      "title": "可拖动 Agent FAB",
+      "description": "RHTV 特色功能：右下角 72px 圆形按钮，多层蓝紫粉渐变 + 外发光 + 呼吸动画。支持鼠标拖拽到画布任意位置，带边界检测。",
+      "selection": {
+        "start": { "line": 1, "character": 0 },
+        "end": { "line": 30, "character": 0 }
+      }
+    },
+    {
+      "file": "frontend/src/shared/store/canvasStore.ts",
+      "line": 1,
+      "title": "画布全局状态",
+      "description": "Zustand store，包含编辑器引用、选中节点、连线列表、连接状态、Agent 上下文、上下文菜单状态等。所有画布全局状态都在这里管理。",
+      "selection": {
+        "start": { "line": 1, "character": 0 },
+        "end": { "line": 70, "character": 0 }
+      }
+    },
+    {
+      "file": "frontend/src/shared/types/canvas-node.ts",
+      "line": 1,
+      "title": "画布节点类型定义",
+      "description": "所有节点的 TypeScript 类型定义，包含 PortDataType、BaseNodeProps、各种节点 Config 类型。新增节点类型必须在此添加。",
+      "selection": {
+        "start": { "line": 1, "character": 0 },
+        "end": { "line": 50, "character": 0 }
+      }
+    },
+    {
+      "title": "下一步",
+      "description": "现在你可以：1) 阅读 HANDOFF.md 了解项目背景 2) 阅读 PROGRESS.md 了解完成进度 3) 启动后端 + 前端开始调试 4) 修复 Task 列表中待办任务。",
+      "line": 1
+    }
+  ]
+}
